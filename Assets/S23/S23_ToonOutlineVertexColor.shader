@@ -118,5 +118,7 @@ Shader "CG/S23_ToonOutlineVertexColor"
             }
             ENDHLSL
         }
+
+        UsePass "Universal Render Pipeline/Lit/SHADOWCASTER"    // 그림자 드리우기: Lit 셰이더의 Pass를 빌려 옴 (S20)
     }
 }
