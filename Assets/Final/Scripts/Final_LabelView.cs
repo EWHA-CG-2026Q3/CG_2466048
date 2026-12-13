@@ -32,13 +32,6 @@ public class Final_LabelView : MonoBehaviour
         Camera cam = Camera.main;
         if (cam == null) return;
 
-        var small = Style(14, Color.white);
-        const string help = "WASD 걷기   클릭하고 둘러보기   Shift 뛰기   T 자동 산책   L 이름표";
-        Vector2 hs = small.CalcSize(new GUIContent(help));
-        var bar = new Rect(10f, Screen.height - hs.y - 12f, hs.x + 12f, hs.y + 6f);
-        Fill(bar, new Color(0f, 0f, 0f, 0.65f));
-        GUI.Label(bar, help, small);
-
         if (!show) return;
 
         tags.Clear();
@@ -53,7 +46,6 @@ public class Final_LabelView : MonoBehaviour
         int font = Mathf.Clamp(Screen.height / 45, 13, 19);
         var style = Style(font, new Color(1f, 0.92f, 0.55f));
         used.Clear();
-        used.Add(bar);
         foreach (Tag t in tags)
         {
             Vector2 size = style.CalcSize(new GUIContent(t.text)) + new Vector2(12f, 4f);
